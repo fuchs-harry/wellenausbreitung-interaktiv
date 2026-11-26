@@ -37,7 +37,7 @@ material**: the lecture notes and slides, the exercise notes, and the question c
   $e^{j\omega t}$, propagation $e^{-jkz}$, $j$ as imaginary unit, $\eta$ for the
   Wellenwiderstand, $\Gamma$/$T$ for reflection/transmission factors.
 - **Allowed operations.** Numerical evaluation of a lecture equation over a parameter range,
-  animation through $\mathrm{Re}\{\underline{X}\,e^{j\omega t}\}$ (how the lecture defines
+  animation through $\mathrm{Re}\lbrace\underline{X}\,e^{j\omega t}\rbrace$ (how the lecture defines
   instantaneous values), numerical solution of lecture equations without a closed form, unit
   conversion, and the plain geometry needed to draw a figure.
 - **Excluded.** Textbook formulas, approximations or effects that the course material does not
@@ -63,7 +63,7 @@ complex square roots. Where the lecture defines a quantity only implicitly or as
 | Crossover of conductor and dielectric loss in microstrip | Kap. 9 | bisection in $\log f$ | `components/chapters/k9/LossViz.tsx` |
 | Microstrip synthesis from the nomogram | Abb. 9.3 | curves digitized from the figure, interpolated (the slide's own method: "aus Abbildung bestimmen") | `components/chapters/k9/` |
 | Fresnel integrals $C(v)$, $S(v)$ for knife-edge diffraction | (10.3) | Gauss–Legendre quadrature on a precomputed cumulative table | `components/chapters/k10/physics.ts` |
-| Equivalent solid angle $\Omega_\ddot{a}$ of a radiation pattern | (11.24) | Simpson in $\vartheta$, trapezoid in $\varphi$ | `components/chapters/k11/physics.ts` |
+| Equivalent solid angle $\Omega_{\ddot{a}}$ of a radiation pattern | (11.24) | Simpson in $\vartheta$, trapezoid in $\varphi$ | `components/chapters/k11/physics.ts` |
 | Rice distribution, $e^{-x}I_0(x)$ | (12.19) | Simpson rule on the integral representation, scaled against overflow | `components/chapters/k13/physics.ts` |
 | N-wave multipath simulation | Kap. 13 | seeded pseudo-random generator (reproducible, no `Math.random()`) | `lib/math.ts` |
 
