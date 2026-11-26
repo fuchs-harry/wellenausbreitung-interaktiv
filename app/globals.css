@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
+/*
+ * Design tokens. Every visualization reads colors from these variables
+ * (SVG: stroke="var(--c-e)"; canvas: useThemeColors()). Never hard-code hex in a chapter.
+ *
+ * Physics roles (fixed across the whole course):
+ *   --c-e  electric field E        (categorical slot 1, blue)
+ *   --c-h  magnetic field H        (slot 2, orange)
+ *   --c-s  power / Poynting S      (slot 3, aqua)
+ * Generic series: --c-1 … --c-8 in fixed order (never cycled).
+ * Diverging field maps: --div-neg ↔ --div-mid ↔ --div-pos.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #fcfcfb;
+  --surface-2: #f0efec;
+  --border: #e2e0da;
+  --grid: #ebe9e4;
+  --axis: #8a8880;
+  --fg: #0b0b0b;
+  --fg-2: #52514e;
+  --fg-3: #7a7973;
+  --accent: #2a78d6;
+  --accent-soft: #e4eefb;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --c-e: #2a78d6;
+  --c-h: #eb6834;
+  --c-s: #1baf7a;
+
+  --c-1: #2a78d6;
+  --c-2: #eb6834;
+  --c-3: #1baf7a;
+  --c-4: #eda100;
+  --c-5: #e87ba4;
+  --c-6: #008300;
+  --c-7: #6250d6;
+  --c-8: #e34948;
+
+  --div-neg: #184f95;
+  --div-mid: #f0efec;
+  --div-pos: #b8322f;
+
+  --medium-1: #fcfcfb;
+  --medium-2: #e9eef6;
+  --conductor: #c9c6bd;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --bg: #121211;
+    --surface: #1a1a19;
+    --surface-2: #232321;
+    --border: #33332f;
+    --grid: #2a2a27;
+    --axis: #8f8e86;
+    --fg: #f0efec;
+    --fg-2: #c3c2b7;
+    --fg-3: #94938a;
+    --accent: #3987e5;
+    --accent-soft: #1d2a3b;
+
+    --c-e: #3987e5;
+    --c-h: #d95926;
+    --c-s: #199e70;
+
+    --c-1: #3987e5;
+    --c-2: #d95926;
+    --c-3: #199e70;
+    --c-4: #c98500;
+    --c-5: #d55181;
+    --c-6: #008300;
+    --c-7: #9085e9;
+    --c-8: #e66767;
+
+    --div-neg: #5598e7;
+    --div-mid: #383835;
+    --div-pos: #e66767;
+
+    --medium-1: #1a1a19;
+    --medium-2: #1d2531;
+    --conductor: #4a4944;
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121211;
+  --surface: #1a1a19;
+  --surface-2: #232321;
+  --border: #33332f;
+  --grid: #2a2a27;
+  --axis: #8f8e86;
+  --fg: #f0efec;
+  --fg-2: #c3c2b7;
+  --fg-3: #94938a;
+  --accent: #3987e5;
+  --accent-soft: #1d2a3b;
+
+  --c-e: #3987e5;
+  --c-h: #d95926;
+  --c-s: #199e70;
+
+  --c-1: #3987e5;
+  --c-2: #d95926;
+  --c-3: #199e70;
+  --c-4: #c98500;
+  --c-5: #d55181;
+  --c-6: #008300;
+  --c-7: #9085e9;
+  --c-8: #e66767;
+
+  --div-neg: #5598e7;
+  --div-mid: #383835;
+  --div-pos: #e66767;
+
+  --medium-1: #1a1a19;
+  --medium-2: #1d2531;
+  --conductor: #4a4944;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-e: var(--c-e);
+  --color-h: var(--c-h);
+  --color-s: var(--c-s);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+}
+
+html {
+  background: var(--bg);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Prose inside chapter pages */
+.prose-wa {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--fg);
+}
+.prose-wa p + p {
+  margin-top: 0.85em;
+}
+.prose-wa strong {
+  font-weight: 600;
+}
+
+.katex {
+  font-size: 1.08em;
+}
+.katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+/* Phones: display equations slightly smaller so most fit without sideways scrolling. */
+@media (max-width: 480px) {
+  .katex-display > .katex {
+    font-size: 0.92em;
+  }
+}
+
+/* Range input styling */
+input[type="range"].wa-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].wa-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+input[type="range"].wa-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border);
+}
+input[type="range"].wa-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="range"].wa-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+input[type="range"].wa-range:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
